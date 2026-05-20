@@ -1,0 +1,259 @@
+/* 
+  초보자 수업용 스타일 파일
+  - 전체 페이지 배경과 여백을 정리한다.
+  - 카드, 버튼, 메시지 박스, 구조도 모양을 한곳에서 관리한다.
+*/
+
+:root {
+  --bg: #f4f7fb;
+  --panel: #ffffff;
+  --panel-soft: #f8fbff;
+  --text: #16324f;
+  --muted: #5c7188;
+  --line: #d8e2ee;
+  --primary: #1f6feb;
+  --primary-dark: #1858ba;
+  --success-bg: #e9f9ef;
+  --success-border: #31a35c;
+  --success-text: #166534;
+  --warning-bg: #fff8db;
+  --warning-border: #e0b100;
+  --warning-text: #8a6400;
+  --shadow: 0 18px 45px rgba(18, 49, 84, 0.08);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+}
+
+/* 기본 여백 제거와 박스 크기 계산 통일 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Apple SD Gothic Neo", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(31, 111, 235, 0.14), transparent 32%),
+    linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+}
+
+/* 페이지 전체 폭과 정렬을 담당 */
+.page {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+/* 여러 영역에서 공통으로 사용하는 카드 스타일 */
+.card {
+  background: var(--panel);
+  border: 1px solid rgba(216, 226, 238, 0.9);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  padding: 40px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 10px;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+}
+
+.description,
+.guide,
+.section-heading p,
+.workflow-card p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 28px 0;
+}
+
+/* 입력 영역을 세로로 배치해 초보자도 읽기 쉽게 만든다 */
+.form-area {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.form-area label {
+  font-weight: 700;
+}
+
+.form-area input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #c8d6e5;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-area input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(31, 111, 235, 0.14);
+}
+
+.form-area button {
+  width: fit-content;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary) 0%, #4a95ff 100%);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 12px 24px rgba(31, 111, 235, 0.2);
+}
+
+.form-area button:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #357ee8 100%);
+}
+
+.form-area button:active {
+  transform: translateY(0);
+}
+
+/* 처음에는 보이지 않다가 JavaScript가 내용을 넣으면 표시된다 */
+.message-box {
+  display: none;
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.message-box.success {
+  display: block;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+}
+
+.message-box.warning {
+  display: block;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: var(--warning-text);
+}
+
+.diagram-section,
+.workflow-section {
+  margin-top: 28px;
+}
+
+.section-heading {
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  margin-bottom: 8px;
+  font-size: 1.6rem;
+}
+
+/* 협업 구조도를 가로 흐름으로 보여주되 작은 화면에서는 줄바꿈된다 */
+.diagram {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px;
+  background: linear-gradient(180deg, #ffffff 0%, var(--panel-soft) 100%);
+}
+
+.diagram-node {
+  min-width: 150px;
+  padding: 16px 18px;
+  text-align: center;
+  border: 1px solid #cfe0f5;
+  border-radius: var(--radius-md);
+  background: #fff;
+  font-weight: 700;
+}
+
+.diagram-arrow {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* 워크플로우 카드를 자동으로 줄 맞춤해 반응형으로 보여준다 */
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.workflow-card {
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid #dbe5f0;
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 24px rgba(18, 49, 84, 0.06);
+}
+
+.step-badge {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eaf2ff;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.workflow-card h3 {
+  margin-bottom: 10px;
+  font-size: 1.12rem;
+}
+
+/* 모바일에서도 답답하지 않게 여백과 흐름을 조정한다 */
+@media (max-width: 640px) {
+  .page {
+    width: min(100% - 20px, 1100px);
+    padding: 24px 0 40px;
+  }
+
+  .hero,
+  .diagram {
+    padding: 24px;
+  }
+
+  .form-area button {
+    width: 100%;
+  }
+
+  .diagram-arrow {
+    transform: rotate(90deg);
+  }
+}
