@@ -30,7 +30,7 @@ startButton.addEventListener("click", () => {
       "success"
     );
   } else {
-    showMessage("이름을 먼저 입력해주세요.", "warning");
+    showMessage("이름을 입력한 뒤 다시 시도해주세요", "warning");
   }
 });
 
